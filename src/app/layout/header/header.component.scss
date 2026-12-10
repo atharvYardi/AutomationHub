@@ -30,12 +30,22 @@
   overflow: visible;
 }
 
+.left-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  flex: 0 0 auto;
+  gap: 16px;
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   color: #fff;
   text-decoration: none;
 
@@ -46,6 +56,8 @@
 }
 
 .logo-mark {
+  --yardi-logo-height: 34px;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,15 +68,19 @@
 }
 
 .app-title {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  flex: 1 1 auto;
   margin: 0;
   padding: 0;
-  white-space: nowrap;
+  min-width: 0;
+  font-family: 'Segoe UI Light', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .menu-btn mat-icon {
@@ -75,11 +91,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 360px;
+  flex: 0 1 420px;
+  width: min(420px, 36vw);
   max-width: 640px;
   min-width: 140px;
   height: var(--ah-header-row-height);
-  margin-left: 16px;
   padding: 0 16px;
   border-radius: 8px;
   background: #fff;
@@ -369,6 +385,12 @@
   }
 }
 
+@media (max-width: 999.98px) {
+  .app-title {
+    font-size: 1.25rem;
+  }
+}
+
 @media (max-width: 991.98px) {
   .hdr-search {
     max-width: 280px;
@@ -376,15 +398,17 @@
 }
 
 @media (max-width: 767.98px) {
-  .app-title {
-    font-size: 14px;
-    max-width: 42vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .left-bar {
+    flex: 1 1 auto;
   }
+
+  .app-title {
+    max-width: 36vw;
+  }
+
   .hdr-search {
-    flex: 1;
+    flex: 1 1 auto;
+    width: auto;
     max-width: none;
-    margin-left: 0;
   }
 }

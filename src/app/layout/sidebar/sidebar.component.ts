@@ -5,6 +5,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { HUB_APP_VERSION } from '../../core/hub-version';
 import { SettingsService } from '../../core/services/settings.service';
 import { ToolService } from '../../tools/tool.service';
 
@@ -36,6 +37,7 @@ interface NavItem {
   styleUrl: './sidebar.component.scss',
 })
 export class SidebarComponent {
+  protected readonly hubVersion = HUB_APP_VERSION;
   protected readonly settings = inject(SettingsService);
   protected readonly tools = inject(ToolService);
 

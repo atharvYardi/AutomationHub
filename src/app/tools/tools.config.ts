@@ -18,7 +18,8 @@ import { ToolConfig } from './tool.model';
 export const TOOLS_CONFIG: ToolConfig[] = [
   {
     id: 13,
-    name: 'HOME Rent Limit Tool',
+    name: 'HOME Rent Limit Package Generator',
+    badge: 'HOME',
     description: 'Build the HOME rent limit package: import buildings, fetch county data, map Voyager and generate the .pkg.',
     icon: 'home_work',
     category: 'Affordable Housing',
@@ -33,7 +34,8 @@ export const TOOLS_CONFIG: ToolConfig[] = [
   },
   {
     id: 14,
-    name: 'RD Income Limit Tool',
+    name: 'RD Income Limit Package Generator',
+    badge: 'RD',
     description: 'Build the RD income limit package: import buildings, fetch county data, map Voyager and generate the .pkg.',
     icon: 'request_quote',
     category: 'Affordable Housing',
@@ -48,7 +50,8 @@ export const TOOLS_CONFIG: ToolConfig[] = [
   },
   {
     id: 15,
-    name: 'ETL Generation Tool',
+    name: 'ETL Generation',
+    badge: 'ETL',
     description:
       'Generate ETL load tables (modules A to L) from source workbooks, validate them and export to Excel.',
     maintainer: { name: 'Amit S Jadhav' },
@@ -65,7 +68,8 @@ export const TOOLS_CONFIG: ToolConfig[] = [
   },
   {
     id: 16,
-    name: 'ETL Validation Tool',
+    name: 'Affordable Implementation Validation',
+    badge: 'ETL',
     description: 'Validate affordable implementation data module by module before go-live, with a clear list of issues to fix.',
     icon: 'rule',
     category: 'ETL',
@@ -80,7 +84,8 @@ export const TOOLS_CONFIG: ToolConfig[] = [
   },
   {
     id: 17,
-    name: 'Market Rent Tool',
+    name: 'Market Rent Package Generator',
+    badge: 'Market',
     description: 'Upload the Standard Template with new market rents and generate a ready-to-run Voyager .pkg package.',
     icon: 'sell',
     category: 'Affordable Housing',
@@ -101,7 +106,8 @@ export const TOOLS_CONFIG: ToolConfig[] = [
   },
   {
     id: 18,
-    name: 'Waitlist ETL Tool',
+    name: 'Waitlist ETL',
+    badge: 'Waitlist',
     description: 'Import affordable waiting list data, validate it and generate the ETL CSV files or a bulk Voyager .pkg.',
     icon: 'format_list_numbered',
     category: 'Affordable Housing',

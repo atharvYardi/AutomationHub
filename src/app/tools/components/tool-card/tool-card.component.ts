@@ -32,6 +32,9 @@ export class ToolCardComponent {
 
   protected readonly categoryBadge = computed(() => {
     const t = this.tool();
+    if (t.badge) {
+      return t.badge;
+    }
     if (t.tags?.length) {
       return t.tags[0].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     }

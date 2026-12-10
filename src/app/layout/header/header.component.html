@@ -6,31 +6,33 @@
       </button>
     }
 
-    <a class="brand" routerLink="/tools" aria-label="Automation Hub home">
-      <span class="logo-mark" aria-hidden="true">
-        <app-yardi-logo />
-      </span>
-      <span class="app-title">Automation Hub</span>
-    </a>
+    <div class="left-bar">
+      <a class="brand" routerLink="/tools" aria-label="Automation Hub home">
+        <span class="logo-mark" aria-hidden="true">
+          <app-yardi-logo />
+        </span>
+        <span class="app-title">Automation Hub</span>
+      </a>
 
-    <label class="hdr-search" for="global-search">
-      <mat-icon>search</mat-icon>
-      <input
-        #searchInput
-        id="global-search"
-        type="search"
-        autocomplete="off"
-        placeholder="Search applications…"
-        [value]="tools.search()"
-        (input)="onSearch(searchInput.value)"
-        (keydown.enter)="onSearch(searchInput.value)"
-      />
-      @if (tools.search()) {
-        <button type="button" class="clear" aria-label="Clear search" (click)="clearSearch()">
-          <mat-icon>close</mat-icon>
-        </button>
-      }
-    </label>
+      <label class="hdr-search" for="global-search">
+        <mat-icon>search</mat-icon>
+        <input
+          #searchInput
+          id="global-search"
+          type="search"
+          autocomplete="off"
+          placeholder="Search applications…"
+          [value]="tools.search()"
+          (input)="onSearch(searchInput.value)"
+          (keydown.enter)="onSearch(searchInput.value)"
+        />
+        @if (tools.search()) {
+          <button type="button" class="clear" aria-label="Clear search" (click)="clearSearch()">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </label>
+    </div>
 
     <div class="actions">
       @if (settings.showClock()) {
