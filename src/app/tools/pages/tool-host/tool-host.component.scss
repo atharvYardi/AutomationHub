@@ -1,0 +1,132 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--ah-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  &:hover { color: var(--ah-accent); transform: translateX(-3px); }
+}
+
+.hero {
+  --accent: #3b82f6;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 24px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--ah-border));
+  background:
+    radial-gradient(600px circle at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%),
+    var(--ah-surface);
+  box-shadow: var(--ah-shadow);
+
+  .icon {
+    display: grid; place-items: center; flex: 0 0 68px; width: 68px; height: 68px; border-radius: 18px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 30%, transparent);
+    mat-icon { font-size: 36px; width: 36px; height: 36px; }
+  }
+
+  .info { flex: 1 1 320px; min-width: 0; }
+  .title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 26px; font-weight: 700; color: var(--ah-text); }
+  p { margin: 8px 0 12px; color: var(--ah-muted); max-width: 720px; line-height: 1.55; }
+
+  .tags {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--ah-muted);
+    span { display: inline-flex; align-items: center; gap: 5px; }
+    mat-icon { font-size: 16px; width: 16px; height: 16px; }
+  }
+
+  .fav {
+    --mdc-outlined-button-label-text-color: var(--ah-text);
+    --mdc-outlined-button-outline-color: var(--ah-border);
+    --mat-button-outlined-label-text-color: var(--ah-text);
+    --mat-button-outlined-outline-color: var(--ah-border);
+    border-radius: 10px;
+    &.on mat-icon { color: #fbbf24; }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+
+  div {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--ah-surface);
+    border: 1px solid var(--ah-border);
+    span { display: block; font-size: 12px; color: var(--ah-muted); margin-bottom: 4px; }
+    strong { font-size: 20px; font-weight: 700; color: var(--ah-text); font-variant-numeric: tabular-nums; }
+  }
+}
+
+.workspace { min-height: 240px; }
+
+.hint {
+  color: var(--ah-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  code { padding: 1px 6px; border-radius: 6px; background: var(--ah-surface-2); color: var(--ah-accent); font-size: 12px; }
+}
+
+.progress {
+  margin: 18px 0;
+  .progress-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--ah-muted); margin-bottom: 8px; }
+}
+
+.run {
+  margin-top: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  background-image: var(--ah-gradient);
+  --mat-button-filled-container-color: var(--ah-accent);
+  --mat-button-filled-label-text-color: #fff;
+  --mat-button-filled-disabled-container-color: color-mix(in srgb, var(--ah-accent) 45%, transparent);
+  --mat-button-filled-disabled-label-text-color: #fff;
+  &:hover:not([disabled]) { box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4); }
+}
+
+.runs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 13px;
+    border-bottom: 1px solid var(--ah-border);
+    &:last-child { border-bottom: 0; }
+  }
+  mat-icon { font-size: 20px; width: 20px; height: 20px; &.ok { color: #22c55e; } &.bad { color: #ef4444; } }
+  .when { flex: 1; color: var(--ah-text); }
+  .dur { color: var(--ah-muted); font-variant-numeric: tabular-nums; }
+}
+
+.open-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  .big { font-size: 34px; width: 34px; height: 34px; color: var(--ah-accent); }
+  .text { flex: 1 1 280px; min-width: 0; }
+  .text strong { display: block; font-size: 15px; color: var(--ah-text); }
+  .text span { display: block; margin-top: 2px; font-size: 13px; color: var(--ah-muted); line-height: 1.5; }
+  .open-btn {
+    height: 44px; padding: 0 22px; border-radius: 12px; font-weight: 600;
+    background-image: var(--ah-gradient);
+    --mat-button-filled-container-color: var(--ah-accent);
+    --mat-button-filled-label-text-color: #fff;
+  }
+}

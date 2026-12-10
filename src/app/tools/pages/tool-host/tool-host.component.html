@@ -1,0 +1,117 @@
+<section class="ah-page">
+  @if (tool(); as t) {
+    <a class="back" routerLink="/tools"><mat-icon>arrow_back</mat-icon>All tools</a>
+
+    <div class="hero" [style.--accent]="t.accent">
+      <div class="icon"><mat-icon>{{ t.icon }}</mat-icon></div>
+      <div class="info">
+        <div class="title-row">
+          <h1>{{ t.name }}</h1>
+          <app-status-chip [status]="t.status" />
+        </div>
+        <p>{{ t.description }}</p>
+        <div class="tags">
+          <span><mat-icon>folder_open</mat-icon>{{ t.category }}</span>
+          <span><mat-icon>sell</mat-icon>v{{ t.version }}</span>
+          <span><mat-icon>link</mat-icon>{{ t.route }}</span>
+        </div>
+      </div>
+      <button
+        mat-stroked-button
+        class="fav"
+        [class.on]="t.isFavorite"
+        [attr.aria-pressed]="t.isFavorite"
+        (click)="toggleFavorite()"
+      >
+        <mat-icon>{{ t.isFavorite ? 'star' : 'star_border' }}</mat-icon>
+        {{ t.isFavorite ? 'Favorited' : 'Add to favorites' }}
+      </button>
+    </div>
+
+    @if (t.launchable && t.externalUrl) {
+      <!-- Independent web tool: never embedded here, it opens in its own browser tab. -->
+      @if (t.template) {
+        <app-template-panel [tool]="t" />
+      }
+      <div class="ah-panel open-panel">
+        <mat-icon class="big">open_in_new</mat-icon>
+        <div class="text">
+          <strong>{{ t.name }} opens in its own browser tab</strong>
+          <span>It runs as an independent application. This dashboard tab stays open so you can launch more tools.</span>
+        </div>
+        <a mat-flat-button class="open-btn" [href]="launcher.href(t)" target="_blank" rel="noopener" (click)="track(t)">
+          <mat-icon>rocket_launch</mat-icon>Open {{ t.name }}
+        </a>
+      </div>
+    } @else {
+    <div class="stats">
+      <div><span>Launches</span><strong>{{ t.launches }}</strong></div>
+      <div><span>People</span><strong>{{ t.users }}</strong></div>
+      <div><span>Last opened</span><strong>{{ history().at(0)?.at | timeAgo }}</strong></div>
+      <div><span>Your last visit</span><strong>{{ t.lastUsed | timeAgo }}</strong></div>
+    </div>
+
+    <div class="row g-3 mt-0">
+      <div class="col-12 col-xl-8">
+        <div class="ah-panel workspace">
+          @if (!t.launchable) {
+            <app-empty-state
+              [icon]="t.status === 'maintenance' ? 'construction' : 'schedule'"
+              [title]="t.status === 'maintenance' ? 'Under maintenance' : 'Coming soon'"
+              [message]="t.status === 'maintenance' ? 'This tool is temporarily unavailable while it is being updated.' : 'This tool has not been released yet. It will appear here as soon as it is ready.'"
+            />
+          } @else if (toolComponent()) {
+            <ng-container *ngComponentOutlet="toolComponent()" />
+          } @else if (t.loadComponent) {
+            <div class="ah-skeleton" style="height: 220px"></div>
+          } @else {
+            <div class="ah-panel-title"><mat-icon>play_circle</mat-icon>Run {{ t.name }}</div>
+            <p class="hint">
+              This tool is not connected yet. The preview below is only an animation: nothing is run or recorded.
+              When the real tool is ready, point <code>loadComponent</code> in <code>tools.config.ts</code> at it and it replaces this panel.
+            </p>
+
+            @if (running()) {
+              <div class="progress">
+                <div class="progress-head"><span>{{ step() }}…</span><span>{{ progress().toFixed(0) }}%</span></div>
+                <mat-progress-bar mode="determinate" [value]="progress()" />
+              </div>
+            }
+
+            <button mat-flat-button class="run" [disabled]="running()" (click)="run()">
+              <mat-icon>{{ running() ? 'hourglass_top' : 'rocket_launch' }}</mat-icon>
+              {{ running() ? 'Previewing…' : 'Preview' }}
+            </button>
+            @if (previewDone()) {
+              <p class="hint mt-3 mb-0">Preview finished. No tool is connected yet, so no run was recorded.</p>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="col-12 col-xl-4">
+        <div class="ah-panel">
+          <div class="ah-panel-title"><mat-icon>history</mat-icon>Recent launches</div>
+          @if (history().length === 0) {
+            <p class="hint mb-0">Nobody has opened this tool yet.</p>
+          } @else {
+            <ul class="runs">
+              @for (r of history(); track r.id) {
+                <li>
+                  <mat-icon class="ok">rocket_launch</mat-icon>
+                  <span class="when">{{ r.at | timeAgo }}</span>
+                  <span class="dur">{{ r.user }}</span>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+    </div>
+    }
+  } @else {
+    <app-empty-state icon="travel_explore" title="Tool not found" message="This tool does not exist or has been removed from the configuration.">
+      <a mat-flat-button routerLink="/tools">Browse all tools</a>
+    </app-empty-state>
+  }
+</section>

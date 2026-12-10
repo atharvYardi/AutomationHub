@@ -1,0 +1,7 @@
+[
+  { "id": "n1", "type": "error", "title": "ETL Validator run failed", "message": "Source file contains invalid headers. Review the input and retry.", "minutesAgo": 47, "read": false, "toolId": 2 },
+  { "id": "n2", "type": "warning", "title": "XML Generator in maintenance", "message": "The tool is temporarily unavailable while the schema is updated.", "minutesAgo": 180, "read": false, "toolId": 11 },
+  { "id": "n3", "type": "success", "title": "Package Generator v1.8.3 released", "message": "Faster package creation and improved manifest validation.", "minutesAgo": 1300, "read": false, "toolId": 3 },
+  { "id": "n4", "type": "info", "title": "New tool coming soon", "message": "Copy TIC Automation will be available in an upcoming release.", "minutesAgo": 2880, "read": true, "toolId": 12 },
+  { "id": "n5", "type": "info", "title": "Welcome to Automation Hub", "message": "Star your most used tools to pin them to Favorites and Quick Access.", "minutesAgo": 10080, "read": true }
+]

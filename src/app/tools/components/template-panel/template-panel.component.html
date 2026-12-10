@@ -1,0 +1,41 @@
+@if (tool().template) {
+  <div class="ah-panel template-panel" [style.--accent]="tool().accent">
+    <div class="head">
+      <div class="title"><mat-icon>description</mat-icon>Standard Excel template</div>
+      <button mat-flat-button type="button" class="dl" [disabled]="busy()" (click)="download()">
+        <mat-icon>download</mat-icon>Download Template
+      </button>
+    </div>
+
+    <ol class="steps">
+      <li><span class="n">1</span>Download the template</li>
+      <li><span class="n">2</span>Fill in the data offline in Excel and save it</li>
+      <li><span class="n">3</span>Check the file here, then upload it in {{ tool().name }} (opens in its own tab)</li>
+    </ol>
+
+    <label
+      class="check"
+      [class.dragging]="dragging()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
+      <input type="file" hidden [accept]="accept()" (change)="onFileChosen($event)" />
+      <mat-icon>fact_check</mat-icon>
+      <span>
+        <strong>{{ dragging() ? 'Drop it here' : 'Check your completed template' }}</strong>
+        <small>Drag the file here or <u>browse</u>. Only {{ acceptLabel() }} files are accepted (max {{ tool().template!.maxSizeMb }} MB).</small>
+      </span>
+    </label>
+
+    @if (notice(); as n) {
+      <div class="notice" [class.ok]="n.kind === 'success'" [class.bad]="n.kind === 'error'" [attr.role]="n.kind === 'error' ? 'alert' : 'status'">
+        <mat-icon>{{ n.kind === 'success' ? 'check_circle' : 'error' }}</mat-icon>
+        <div>
+          <strong>{{ n.title }}</strong>
+          <span>{{ n.message }}</span>
+        </div>
+      </div>
+    }
+  </div>
+}

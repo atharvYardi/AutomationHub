@@ -1,0 +1,34 @@
+$sidebar-width: 264px;
+$sidebar-collapsed: 76px;
+
+.shell {
+  min-height: 100vh;
+  background: var(--ah-bg);
+  background-image:
+    radial-gradient(900px circle at 85% -10%, color-mix(in srgb, var(--ah-accent) 10%, transparent), transparent 60%),
+    radial-gradient(700px circle at 0% 100%, color-mix(in srgb, #8b5cf6 7%, transparent), transparent 60%);
+  background-attachment: fixed;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: $sidebar-width;
+  transition: margin-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  min-width: 0;
+}
+
+.collapsed .main { margin-left: $sidebar-collapsed; }
+.mobile .main { margin-left: 0; }
+
+.content { flex: 1; min-width: 0; }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1035;
+  background: rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(2px);
+  animation: ah-fade 0.2s ease;
+}

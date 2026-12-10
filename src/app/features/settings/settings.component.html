@@ -1,0 +1,143 @@
+<section class="ah-page narrow">
+  <header class="ah-page-header">
+    <div class="ah-title-icon"><mat-icon>settings</mat-icon></div>
+    <div>
+      <h1>Settings</h1>
+      <p>Personalise how Automation Hub looks and behaves. Saved automatically in this browser.</p>
+    </div>
+  </header>
+
+  <div class="ah-panel">
+    <div class="ah-panel-title"><mat-icon>palette</mat-icon>Appearance</div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Theme</strong><span>Choose a dark or light interface.</span></div>
+      <mat-button-toggle-group hideSingleSelectionIndicator aria-label="Theme" [value]="settings.theme()" (change)="settings.update({ theme: $event.value })">
+        <mat-button-toggle value="dark"><mat-icon>dark_mode</mat-icon>Dark</mat-button-toggle>
+        <mat-button-toggle value="light"><mat-icon>light_mode</mat-icon>Light</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Tool layout</strong><span>Detailed cards or compact launcher tiles.</span></div>
+      <mat-button-toggle-group hideSingleSelectionIndicator aria-label="Tool layout" [value]="settings.view()" (change)="settings.update({ view: $event.value })">
+        <mat-button-toggle value="cards"><mat-icon>view_agenda</mat-icon>Cards</mat-button-toggle>
+        <mat-button-toggle value="tiles"><mat-icon>apps</mat-icon>Tiles</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+  </div>
+
+  <div class="ah-panel">
+    <div class="ah-panel-title"><mat-icon>tune</mat-icon>Interface</div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Show clock</strong><span>Display the current time in the header.</span></div>
+      <mat-slide-toggle aria-label="Show clock" [checked]="settings.showClock()" (change)="settings.update({ showClock: $event.checked })" />
+    </div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Collapsed sidebar</strong><span>Use the icon-only sidebar on large screens.</span></div>
+      <mat-slide-toggle aria-label="Collapsed sidebar" [checked]="settings.sidebarCollapsed()" (change)="settings.update({ sidebarCollapsed: $event.checked })" />
+    </div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Notifications</strong><span>Show the unread badge and the notification list.</span></div>
+      <mat-slide-toggle aria-label="Notifications" [checked]="settings.notifications()" (change)="settings.update({ notifications: $event.checked })" />
+    </div>
+  </div>
+
+  <div class="ah-panel">
+    <div class="ah-panel-title"><mat-icon>account_circle</mat-icon>Signed-in user</div>
+    <div class="account">
+      <span class="avatar">
+        @if (user().photoUrl) {
+          <img [src]="user().photoUrl" alt="" />
+        } @else {
+          {{ user().initials }}
+        }
+      </span>
+      <div>
+        <strong>{{ user().name }}</strong>
+        <span>{{ user().email }}</span>
+      </div>
+    </div>
+
+    @if (session(); as s) {
+      <dl class="details">
+        <div><dt>Email address</dt><dd>{{ s.email }}</dd></div>
+        <div><dt>Department</dt><dd>{{ s.department ?? '—' }}</dd></div>
+        <div><dt>Job title</dt><dd>{{ s.jobTitle ?? '—' }}</dd></div>
+        <div><dt>Manager</dt><dd>{{ s.manager ? s.manager.displayName : '—' }}</dd></div>
+        <div>
+          <dt>Role</dt>
+          <dd>
+            <span class="role" [class]="'r-' + s.role">{{ s.role }}</span>
+            @for (r of s.roles; track r) {
+              @if (r !== s.role) {
+                <span class="role secondary">{{ r }}</span>
+              }
+            }
+          </dd>
+        </div>
+        <div><dt>Account type</dt><dd>{{ s.userType ?? 'Member' }}</dd></div>
+        <div><dt>Tenant ID</dt><dd class="mono">{{ s.tenantId }}</dd></div>
+        <div><dt>Tenant domain</dt><dd>{{ tenantDomain() }}</dd></div>
+        <div><dt>Object ID</dt><dd class="mono">{{ s.objectId }}</dd></div>
+        <div><dt>Last login</dt><dd>{{ s.signedInAt | date: 'medium' }}</dd></div>
+        <div><dt>Previous login</dt><dd>{{ s.previousSignInAt ? (s.previousSignInAt | date: 'medium') : '—' }}</dd></div>
+        <div><dt>Sign-in</dt><dd>{{ s.mode === 'entra' ? 'Microsoft Entra ID (SSO)' : 'Demo mode (Entra ID not configured)' }}</dd></div>
+      </dl>
+    }
+  </div>
+
+  <div class="ah-panel" *appHasRole="adminOnly">
+    <div class="ah-panel-title"><mat-icon>admin_panel_settings</mat-icon>Administration <span class="badge-admin">Admin only</span></div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Approved company domains</strong><span>{{ config.allowedDomains.join(', ') }} · other tenants, guests and personal accounts are blocked</span></div>
+    </div>
+    <div class="row-setting">
+      <div class="text">
+        <strong>Session policy</strong>
+        <span>Idle sign-out after {{ config.session.idleTimeoutMinutes }} min · silent token refresh every {{ config.session.refreshIntervalMinutes }} min</span>
+      </div>
+      <span class="muted">Token expires {{ session()?.tokenExpiresAt ? (session()?.tokenExpiresAt | date: 'shortTime') : '—' }}</span>
+    </div>
+
+    <div class="groups-title">Group → role mapping</div>
+    <ul class="groups">
+      @for (m of roleMap; track m.role) {
+        <li>
+          <span class="role" [class]="'r-' + m.role">{{ m.role }}</span>
+          <span class="names">{{ m.names }}</span>
+          <span class="muted">{{ m.idCount }} object id(s)</span>
+        </li>
+      }
+    </ul>
+
+    <div class="groups-title">Your directory groups ({{ session()?.groups?.length ?? 0 }})</div>
+    @if (session()?.groups?.length) {
+      <ul class="groups">
+        @for (g of session()?.groups; track g.id) {
+          <li><span class="names">{{ g.name ?? 'Unknown name' }}</span><span class="muted mono">{{ g.id }}</span></li>
+        }
+      </ul>
+    } @else {
+      <p class="muted m-0">No groups returned.</p>
+    }
+  </div>
+
+  <div class="ah-panel danger">
+    <div class="ah-panel-title"><mat-icon>restart_alt</mat-icon>Reset</div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Restore default preferences</strong><span>Theme, layout, clock, sidebar and notifications.</span></div>
+      <button mat-stroked-button (click)="resetPreferences()">Restore defaults</button>
+    </div>
+
+    <div class="row-setting">
+      <div class="text"><strong>Reset my data</strong><span>Favorites, recent tools and the activity recorded in this browser.</span></div>
+      <button mat-stroked-button class="warn" (click)="resetUserData()"><mat-icon>delete_forever</mat-icon>Reset data</button>
+    </div>
+  </div>
+</section>

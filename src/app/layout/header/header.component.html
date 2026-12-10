@@ -1,0 +1,106 @@
+<header class="header">
+  @if (showMenu()) {
+    <button mat-icon-button class="menu-btn" aria-label="Open menu" (click)="menuClick.emit()"><mat-icon>menu</mat-icon></button>
+  }
+
+  <label class="search" for="global-search">
+    <mat-icon>search</mat-icon>
+    <input
+      #searchInput
+      id="global-search"
+      type="search"
+      autocomplete="off"
+      placeholder="Search tools, categories…"
+      [value]="tools.search()"
+      (input)="onSearch(searchInput.value)"
+      (keydown.enter)="onSearch(searchInput.value)"
+    />
+    @if (tools.search()) {
+      <button type="button" class="clear" aria-label="Clear search" (click)="clearSearch()"><mat-icon>close</mat-icon></button>
+    } @else {
+      <kbd>/</kbd>
+    }
+  </label>
+
+  <div class="spacer"></div>
+
+  @if (settings.showClock()) {
+    <div class="clock" aria-label="Current time">
+      <mat-icon>schedule</mat-icon>
+      <span class="time">{{ clock() | date: 'h:mm:ss a' }}</span>
+      <span class="date">{{ clock() | date: 'EEE, MMM d' }}</span>
+    </div>
+  }
+
+  <button mat-icon-button [matMenuTriggerFor]="notifMenu" matTooltip="Notifications" aria-label="Notifications">
+    <mat-icon
+      [matBadge]="notifications.unreadCount()"
+      [matBadgeHidden]="!settings.notifications() || notifications.unreadCount() === 0"
+      matBadgeSize="small"
+      matBadgeColor="warn"
+    >{{ settings.notifications() ? 'notifications' : 'notifications_off' }}</mat-icon>
+  </button>
+
+  <mat-menu #notifMenu="matMenu" class="ah-notif-menu" xPosition="before">
+    <div class="notif" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" tabindex="-1">
+      <div class="notif-head">
+        <strong>Notifications</strong>
+        <button type="button" class="link" [disabled]="notifications.unreadCount() === 0" (click)="notifications.markAllRead()">Mark all read</button>
+      </div>
+      @if (!settings.notifications()) {
+        <p class="notif-empty">Notifications are turned off. Enable them in Settings.</p>
+      } @else if (notifications.items().length === 0) {
+        <p class="notif-empty">You're all caught up.</p>
+      } @else {
+        <ul>
+          @for (n of notifications.items(); track n.id) {
+            <li [class.unread]="!n.read">
+              <button type="button" (click)="openNotification(n)">
+                <mat-icon [class]="'t-' + n.type">{{ iconFor(n.type) }}</mat-icon>
+                <span class="text">
+                  <strong>{{ n.title }}</strong>
+                  <span>{{ n.message }}</span>
+                  <small>{{ n.at | timeAgo }}</small>
+                </span>
+                @if (!n.read) {
+                  <i class="dot"></i>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </mat-menu>
+
+  <button
+    mat-icon-button
+    class="theme-btn"
+    [matTooltip]="settings.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    aria-label="Toggle dark mode"
+    (click)="settings.toggleTheme()"
+  >
+    <mat-icon>{{ settings.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button class="avatar" [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+    @if (user().photoUrl) {
+      <img [src]="user().photoUrl" alt="" />
+    } @else {
+      {{ user().initials }}
+    }
+  </button>
+  <mat-menu #userMenu="matMenu" xPosition="before">
+    <div class="menu-head" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" tabindex="-1">
+      <strong>{{ user().name }}</strong>
+      <small>{{ user().email }}</small>
+      @if (user().department) {
+        <small>{{ user().department }}</small>
+      }
+    </div>
+    <mat-divider />
+    <a mat-menu-item routerLink="/settings"><mat-icon>settings</mat-icon>Settings</a>
+    <a mat-menu-item routerLink="/activity"><mat-icon>receipt_long</mat-icon>My activity</a>
+    <button mat-menu-item (click)="signOut()"><mat-icon>logout</mat-icon>Sign out</button>
+  </mat-menu>
+</header>

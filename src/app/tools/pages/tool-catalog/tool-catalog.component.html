@@ -1,0 +1,35 @@
+<section class="ah-page">
+  <header class="ah-page-header">
+    <div class="ah-title-icon"><mat-icon>{{ copy().icon }}</mat-icon></div>
+    <div>
+      <h1>{{ copy().title }}</h1>
+      <p>{{ copy().subtitle }}</p>
+    </div>
+  </header>
+
+  <app-tool-filter-bar [count]="items().length" [total]="tools.tools().length" />
+
+  <div class="mt-3">
+    @if (tools.loading()) {
+      <div class="row g-3">
+        @for (s of skeletons; track s) {
+          <div class="col-12 col-md-6 col-xl-4 col-xxl-3"><div class="ah-skeleton" style="height: 236px"></div></div>
+        }
+      </div>
+    } @else if (items().length === 0) {
+      <app-empty-state [icon]="copy().icon" [title]="copy().emptyTitle" [message]="copy().emptyText" />
+    } @else if (settings.view() === 'tiles') {
+      <div class="row g-3">
+        @for (t of items(); track t.id) {
+          <div class="col-6 col-md-4 col-xl-3 col-xxl-2"><app-tool-card [tool]="t" variant="tile" /></div>
+        }
+      </div>
+    } @else {
+      <div class="row g-3">
+        @for (t of items(); track t.id) {
+          <div class="col-12 col-md-6 col-xl-4 col-xxl-3"><app-tool-card [tool]="t" /></div>
+        }
+      </div>
+    }
+  </div>
+</section>

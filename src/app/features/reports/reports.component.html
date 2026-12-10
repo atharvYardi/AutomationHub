@@ -1,0 +1,90 @@
+<section class="ah-page">
+  <header class="ah-page-header">
+    <div class="ah-title-icon"><mat-icon>bar_chart</mat-icon></div>
+    <div>
+      <h1>Reports</h1>
+      <p>{{ scopedToMe() ? 'Your own tool usage and activity.' : 'Real tool usage and activity across the hub.' }}</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <mat-chip-listbox aria-label="Date range" [value]="range()" (change)="range.set($event.value ?? 14)">
+      @for (r of ranges; track r) {
+        <mat-chip-option [value]="r">Last {{ r }} days</mat-chip-option>
+      }
+    </mat-chip-listbox>
+    <span class="live" matTooltip="Counted from the Activity Log. Updates instantly, also from other tabs."><i></i>Live</span>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-sm-6 col-xl-3"><app-kpi-card label="Launches" [value]="(totals().launches | number)!" icon="rocket_launch" tone="blue" [hint]="'Last ' + range() + ' days'" /></div>
+    <div class="col-12 col-sm-6 col-xl-3"><app-kpi-card [label]="scopedToMe() ? 'Sessions' : 'Active users'" [value]="(totals().people | number)!" icon="groups" tone="green" hint="Signed in or opened a tool" /></div>
+    <div class="col-12 col-sm-6 col-xl-3"><app-kpi-card label="Tools used" [value]="(totals().toolsUsed | number)!" icon="apps" tone="purple" hint="Opened at least once" /></div>
+    <div class="col-12 col-sm-6 col-xl-3"><app-kpi-card label="Issues" [value]="(totals().issues | number)!" icon="error_outline" tone="red" hint="Errors and denied access" /></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-xl-8">
+      <div class="ah-panel">
+        <div class="ah-panel-title"><mat-icon>stacked_bar_chart</mat-icon>Launches per day</div>
+        @if (totals().events === 0) {
+          <p class="empty-note">Nothing has been recorded in this period yet. Open a tool and it shows up here immediately.</p>
+        }
+        <app-bar-chart [data]="series()" primaryLabel="Launches" secondaryLabel="Issues" ariaLabel="Launches per day" />
+      </div>
+    </div>
+    <div class="col-12 col-xl-4">
+      <div class="ah-panel h-100">
+        <div class="ah-panel-title"><mat-icon>donut_large</mat-icon>Launches by category</div>
+        @if (byCategory().length) {
+          <app-donut-chart [slices]="byCategory()" centerLabel="launches" />
+        } @else {
+          <p class="empty-note mb-0">No tool has been launched in this period.</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="ah-panel">
+    <div class="ah-panel-title"><mat-icon>table_chart</mat-icon>Tool usage</div>
+    <div class="table-wrap">
+      <table mat-table matSort [dataSource]="rows()" [matSortActive]="sort().active" [matSortDirection]="sort().direction" (matSortChange)="sort.set($event)">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Tool</th>
+          <td mat-cell *matCellDef="let r">
+            <a class="tool-link" [href]="launcher.href(r.tool)" target="_blank" rel="noopener" (click)="tools.track(r.tool)"><mat-icon [style.color]="r.tool.accent">{{ r.tool.icon }}</mat-icon>{{ r.tool.name }}</a>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Category</th>
+          <td mat-cell *matCellDef="let r">{{ r.tool.category }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+          <td mat-cell *matCellDef="let r"><app-status-chip [status]="r.tool.status" /></td>
+        </ng-container>
+        <ng-container matColumnDef="launches">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header arrowPosition="before">Launches</th>
+          <td mat-cell *matCellDef="let r" class="num">{{ r.launches | number }}</td>
+        </ng-container>
+        <ng-container matColumnDef="users">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header arrowPosition="before">People</th>
+          <td mat-cell *matCellDef="let r" class="num">{{ r.users | number }}</td>
+        </ng-container>
+        <ng-container matColumnDef="lastOpened">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Last opened</th>
+          <td mat-cell *matCellDef="let r">
+            @if (r.lastOpened) {
+              {{ r.lastOpened | timeAgo }}
+            } @else {
+              <span class="muted">Not in this period</span>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </div>
+  </div>
+</section>

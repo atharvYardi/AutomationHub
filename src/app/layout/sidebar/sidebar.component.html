@@ -1,0 +1,84 @@
+<aside class="sidebar" aria-label="Primary navigation">
+  <div class="brand">
+    <a class="logo" routerLink="/dashboard" aria-label="Automation Hub home">
+      <span class="mark"><mat-icon>hub</mat-icon></span>
+      <span class="brand-text">
+        <strong>Automation Hub</strong>
+        <small>Yardi · Implementation</small>
+      </span>
+    </a>
+    @if (mobile()) {
+      <button mat-icon-button aria-label="Close menu" (click)="closeRequested.emit()"><mat-icon>close</mat-icon></button>
+    }
+  </div>
+
+  <button class="profile" [matMenuTriggerFor]="profileMenu" aria-label="Account menu" [matTooltip]="collapsed() ? user().name : ''" matTooltipPosition="right">
+    <span class="avatar">
+      @if (user().photoUrl) {
+        <img [src]="user().photoUrl" alt="" />
+      } @else {
+        {{ user().initials }}
+      }
+    </span>
+    <span class="who">
+      <strong>{{ user().name }}</strong>
+      <small>{{ user().role }}</small>
+    </span>
+    <mat-icon class="chev">unfold_more</mat-icon>
+  </button>
+
+  <mat-menu #profileMenu="matMenu" xPosition="after">
+    <div class="menu-head" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" tabindex="-1">
+      <strong>{{ user().name }}</strong>
+      <small>{{ user().email }}</small>
+      @if (user().department) {
+        <small>{{ user().department }}</small>
+      }
+    </div>
+    <mat-divider />
+    <a mat-menu-item routerLink="/settings"><mat-icon>settings</mat-icon>Settings</a>
+    <a mat-menu-item routerLink="/activity"><mat-icon>receipt_long</mat-icon>My activity</a>
+    <button mat-menu-item (click)="signOut()"><mat-icon>logout</mat-icon>Sign out</button>
+  </mat-menu>
+
+  <nav class="nav" aria-label="Main">
+    @for (item of nav; track item.link) {
+      <a
+        class="nav-item"
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        [matTooltip]="collapsed() ? item.label : ''"
+        matTooltipPosition="right"
+        (click)="mobile() && closeRequested.emit()"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span class="label">{{ item.label }}</span>
+        @if (item.badge === 'favorites' && tools.favorites().length) {
+          <span class="count">{{ tools.favorites().length }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <div class="footer">
+    <div class="theme-row" [matTooltip]="collapsed() ? (settings.isDark() ? 'Switch to light mode' : 'Switch to dark mode') : ''" matTooltipPosition="right">
+      @if (collapsed()) {
+        <button mat-icon-button aria-label="Toggle dark mode" (click)="settings.toggleTheme()">
+          <mat-icon>{{ settings.isDark() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+        </button>
+      } @else {
+        <mat-icon>{{ settings.isDark() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+        <span class="label">Dark mode</span>
+        <mat-slide-toggle [checked]="settings.isDark()" (change)="settings.toggleTheme()" aria-label="Dark mode" />
+      }
+    </div>
+
+    @if (!mobile()) {
+      <button class="collapse" (click)="settings.toggleSidebar()" [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
+        <mat-icon>{{ collapsed() ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left' }}</mat-icon>
+        <span class="label">Collapse</span>
+      </button>
+    }
+    <div class="version"><span class="label">Automation Hub</span> v1.0.0</div>
+  </div>
+</aside>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Automation Hub</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Automation Hub – one portal for every internal automation tool.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    /* Apply the saved theme before first paint to avoid a light/dark flash. */
+    try {
+      var s = JSON.parse(localStorage.getItem('ah.settings') || '{}');
+      if (s.theme === 'light' || s.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', s.theme);
+        document.documentElement.setAttribute('data-bs-theme', s.theme);
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    html, body { margin: 0; background: #0b1220; }
+    html[data-theme='light'], html[data-theme='light'] body { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

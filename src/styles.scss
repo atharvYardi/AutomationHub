@@ -1,0 +1,240 @@
+@use 'sass:string';
+@use '@angular/material' as mat;
+
+/* ==========================================================================
+   Automation Hub – global theme
+   Dark by default (#0b1220 / #111827 / #0f172a / #3b82f6). Light mode is
+   switched through <html data-theme="light"> (see SettingsService).
+   ========================================================================== */
+
+$font-stack: string.unquote("'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif");
+$typography: (
+  plain-family: $font-stack,
+  brand-family: $font-stack,
+);
+
+/* ---------- Design tokens ---------- */
+@mixin ah-tokens-dark {
+  --ah-bg: #0b1220;
+  --ah-surface: #111827;
+  --ah-surface-2: #1a2336;
+  --ah-sidebar: #0f172a;
+  --ah-accent: #3b82f6;
+  --ah-text: #ffffff;
+  --ah-muted: #94a3b8;
+  --ah-border: rgba(148, 163, 184, 0.16);
+  --ah-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --ah-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 60%, #8b5cf6 100%);
+
+  /* Angular Material system tokens, aligned with the palette above */
+  --mat-sys-background: #0b1220;
+  --mat-sys-surface: #111827;
+  --mat-sys-surface-container-lowest: #0b1220;
+  --mat-sys-surface-container-low: #0f172a;
+  --mat-sys-surface-container: #151e2f;
+  --mat-sys-surface-container-high: #1a2336;
+  --mat-sys-surface-container-highest: #222d42;
+  --mat-sys-on-surface: #ffffff;
+  --mat-sys-on-surface-variant: #94a3b8;
+  --mat-sys-outline: #475569;
+  --mat-sys-outline-variant: rgba(148, 163, 184, 0.22);
+  --mat-sys-primary: #60a5fa;
+  --mat-sys-on-primary: #0b1220;
+  --mat-sys-secondary-container: #1e3a8a;
+  --mat-sys-on-secondary-container: #dbeafe;
+}
+
+@mixin ah-tokens-light {
+  --ah-bg: #f1f5f9;
+  --ah-surface: #ffffff;
+  --ah-surface-2: #eef2f7;
+  --ah-sidebar: #ffffff;
+  --ah-accent: #2563eb;
+  --ah-text: #0f172a;
+  --ah-muted: #64748b;
+  --ah-border: rgba(15, 23, 42, 0.11);
+  --ah-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 22px rgba(15, 23, 42, 0.07);
+  --ah-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 60%, #7c3aed 100%);
+
+  --mat-sys-background: #f1f5f9;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #f8fafc;
+  --mat-sys-surface-container: #ffffff;
+  --mat-sys-surface-container-high: #f1f5f9;
+  --mat-sys-surface-container-highest: #e8edf3;
+  --mat-sys-on-surface: #0f172a;
+  --mat-sys-on-surface-variant: #64748b;
+  --mat-sys-outline: #94a3b8;
+  --mat-sys-outline-variant: rgba(15, 23, 42, 0.14);
+  --mat-sys-primary: #2563eb;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-secondary-container: #dbeafe;
+  --mat-sys-on-secondary-container: #1e3a8a;
+}
+
+html {
+  color-scheme: dark;
+  @include mat.theme((color: (primary: mat.$azure-palette, theme-type: dark), typography: $typography, density: 0));
+  & {
+    @include ah-tokens-dark;
+  }
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  @include mat.theme((color: (primary: mat.$azure-palette, theme-type: light), typography: $typography, density: 0));
+  & {
+    @include ah-tokens-light;
+  }
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-stack;
+  font-size: 14px;
+  color: var(--ah-text);
+  background: var(--ah-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a { color: var(--ah-accent); }
+::selection { background: color-mix(in srgb, var(--ah-accent) 40%, transparent); }
+
+mat-icon,
+.mat-icon { flex-shrink: 0; }
+
+:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ah-muted) 45%, transparent) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-color: color-mix(in srgb, var(--ah-muted) 40%, transparent);
+  &:hover { background-color: color-mix(in srgb, var(--ah-muted) 65%, transparent); }
+}
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Page building blocks ---------- */
+.ah-page {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 26px 28px 56px;
+  animation: ah-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ah-page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+
+  h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--ah-text); }
+  p { margin: 2px 0 0; color: var(--ah-muted); font-size: 14px; }
+}
+
+.ah-title-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--ah-accent);
+  background: color-mix(in srgb, var(--ah-accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ah-accent) 32%, transparent);
+}
+
+.ah-panel {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--ah-surface);
+  border: 1px solid var(--ah-border);
+  box-shadow: var(--ah-shadow);
+}
+
+.ah-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ah-text);
+  mat-icon { color: var(--ah-accent); font-size: 20px; width: 20px; height: 20px; }
+}
+
+.ah-skeleton {
+  border-radius: 16px;
+  border: 1px solid var(--ah-border);
+  background: linear-gradient(
+    100deg,
+    var(--ah-surface) 30%,
+    color-mix(in srgb, var(--ah-surface) 70%, var(--ah-muted) 30%) 50%,
+    var(--ah-surface) 70%
+  );
+  background-size: 220% 100%;
+  animation: ah-shimmer 1.4s linear infinite;
+}
+
+/* ---------- Angular Material refinements ---------- */
+.mat-mdc-menu-panel {
+  border-radius: 14px !important;
+  border: 1px solid var(--ah-border);
+  &.ah-notif-menu { max-width: none !important; }
+}
+
+.mat-mdc-snack-bar-container { --mdc-snackbar-container-shape: 12px; }
+
+.mat-mdc-chip-listbox .mdc-evolution-chip-set__chips { gap: 4px 0; }
+
+.mat-mdc-table {
+  --mat-table-background-color: transparent;
+  .mat-mdc-row:hover .mat-mdc-cell { background: color-mix(in srgb, var(--ah-accent) 7%, transparent); }
+  .mat-mdc-header-cell { font-weight: 650; color: var(--ah-muted); font-size: 12.5px; letter-spacing: 0.03em; text-transform: uppercase; }
+}
+
+.mat-mdc-paginator { background: transparent; --mat-paginator-container-background-color: transparent; }
+
+.mat-mdc-tooltip .mdc-tooltip__surface { font-size: 12px; }
+
+/* ---------- Motion ---------- */
+@keyframes ah-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ah-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ah-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ah-page { padding: 16px 14px 40px; }
+  .ah-page-header h1 { font-size: 21px; }
+}
