@@ -1,9 +1,9 @@
 {
   "name": "automation-hub",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "ng serve --port 4500",
     "start:all": "powershell -NoProfile -ExecutionPolicy Bypass -File launcher/start-all.ps1",
     "stop:all": "powershell -NoProfile -ExecutionPolicy Bypass -File launcher/stop-all.ps1",
     "build": "ng build",

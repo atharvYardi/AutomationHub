@@ -1,0 +1,20 @@
+{
+  "_comment": "Copy to tools.launcher.json and adjust roots for your machine. Paths are relative to automation-hub/ unless absolute.",
+  "hub": { "port": 4500 },
+  "tools": [
+    {
+      "id": "home-rent",
+      "name": "HOME Rent Limit Tool",
+      "root": "../../Rd & Home/angular-home-rent-tool",
+      "frontendPort": 4501,
+      "backendPort": 8101
+    },
+    {
+      "id": "rd-income",
+      "name": "RD Income Limit Tool",
+      "root": "../../Rd & Home/angular-rd-income-tool",
+      "frontendPort": 4502,
+      "backendPort": 8102
+    }
+  ]
+}

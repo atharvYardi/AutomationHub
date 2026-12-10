@@ -9,8 +9,8 @@ export type ToolLoader = () => Promise<Type<unknown>>;
 
 /**
  * Everything the portal needs to know about a tool.
- * Add one object to TOOLS_CONFIG (tools.config.ts) and the tool shows up on the dashboard,
- * in the catalog, in search, in reports and gets its own route automatically.
+ * Add one object to TOOLS_CONFIG (tools.config.ts) and the tool shows up in the catalog,
+ * search, filters, and gets its own route automatically.
  */
 export interface ToolConfig {
   id: number;
@@ -28,6 +28,8 @@ export interface ToolConfig {
   /** Estimated minutes a successful run saves compared to doing it by hand. */
   manualMinutes: number;
   tags?: string[];
+  /** Shown on the application card ("Maintained by …"). */
+  maintainer?: { name: string; email?: string };
   /**
    * Roles allowed to see and open the tool (Entra group -> role, see core/auth/rbac.config.ts).
    * Users without one of these roles do not see the tool anywhere. Defaults to DEFAULT_TOOL_ROLES.

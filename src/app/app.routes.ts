@@ -25,12 +25,8 @@ export const routes: Routes = [
     component: ShellComponent,
     canActivate: [authGuard], // Microsoft Entra ID sign-in + tenant / domain / role policy
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      {
-        path: 'dashboard',
-        title: 'Dashboard' + SUFFIX,
-        loadComponent: () => import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
-      },
+      { path: '', pathMatch: 'full', redirectTo: 'tools' },
+      { path: 'dashboard', pathMatch: 'full', redirectTo: 'tools' },
       // /tools and /tools/<slug> – one route per entry in tools.config.ts
       {
         path: 'tools',
@@ -49,11 +45,7 @@ export const routes: Routes = [
       },
       { path: 'favorites', title: 'Favorites' + SUFFIX, data: { mode: 'favorites' }, loadComponent: catalog },
       { path: 'recent', title: 'Recent' + SUFFIX, data: { mode: 'recent' }, loadComponent: catalog },
-      {
-        path: 'reports',
-        title: 'Reports' + SUFFIX,
-        loadComponent: () => import('./features/reports/reports.component').then((m) => m.ReportsComponent),
-      },
+      { path: 'reports', pathMatch: 'full', redirectTo: 'tools' },
       {
         path: 'settings',
         title: 'Settings' + SUFFIX,

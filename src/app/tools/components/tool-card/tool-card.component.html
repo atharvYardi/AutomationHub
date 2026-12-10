@@ -1,19 +1,13 @@
-@if (variant() === 'card') {
-  <article
-    class="card"
-    [class.unavailable]="!tool().launchable"
-    [style.--accent]="tool().accent"
-    tabindex="0"
-    role="button"
-    [attr.aria-label]="'Open ' + tool().name"
-    (click)="launch()"
-    (keydown.enter)="launch()"
-    (mousemove)="onMove($event)"
-  >
-    <div class="top">
-      <div class="icon"><mat-icon>{{ tool().icon }}</mat-icon></div>
+<article class="app-card" [class.compact]="variant() === 'tile'" [class.unavailable]="!tool().launchable">
+  <div class="head">
+    <div class="icon-wrap" aria-hidden="true">
+      <mat-icon>{{ tool().icon }}</mat-icon>
+    </div>
+    <div class="head-meta">
+      <span class="category-pill">{{ categoryBadge() }}</span>
       <button
         mat-icon-button
+        type="button"
         class="fav"
         [class.on]="tool().isFavorite"
         [attr.aria-pressed]="tool().isFavorite"
@@ -24,84 +18,60 @@
         <mat-icon>{{ tool().isFavorite ? 'star' : 'star_border' }}</mat-icon>
       </button>
     </div>
+  </div>
 
-    <h3 class="name">{{ tool().name }}</h3>
-    <p class="desc">{{ tool().description }}</p>
+  <h3 class="title">{{ tool().name }}</h3>
+  <p class="desc">{{ tool().description }}</p>
 
-    <div class="meta">
-      <span class="category"><mat-icon>folder_open</mat-icon>{{ tool().category }}</span>
-      <app-status-chip [status]="tool().status" />
-    </div>
+  <div class="divider" role="separator"></div>
 
-    <div class="usage">
-      <span [matTooltip]="'Last used'"><mat-icon>schedule</mat-icon>{{ tool().lastUsed | timeAgo }}</span>
-      <span [matTooltip]="'Times opened'"><mat-icon>bolt</mat-icon>{{ tool().launches | number }} {{ tool().launches === 1 ? 'launch' : 'launches' }}</span>
-    </div>
-
-    <div class="actions">
-      @if (tool().launchable) {
-        <!-- A real link: opens the tool in a new tab (middle-click / right-click "open in new tab" work too). -->
-        <a
-          mat-flat-button
-          class="launch"
-          [href]="href()"
-          target="_blank"
-          rel="noopener"
-          [attr.aria-label]="'Launch ' + tool().name + ' in a new tab'"
-          (click)="onLaunchLink($event)"
-        >
-          <mat-icon>rocket_launch</mat-icon>
-          Launch
-        </a>
-      } @else {
-        <button
-          mat-flat-button
-          class="launch is-disabled"
-          aria-disabled="true"
-          (click)="launch($event)"
-        >
-          <mat-icon>lock</mat-icon>
-          {{ tool().status === 'maintenance' ? 'Unavailable' : 'Coming soon' }}
-        </button>
-      }
-      <span class="version">v{{ tool().version }}</span>
-    </div>
-    @if (tool().template; as tpl) {
-      <button
-        mat-stroked-button
-        type="button"
-        class="template-btn"
-        [matTooltip]="'Download ' + tpl.fileName"
-        (click)="downloadTemplate($event)"
+  <div class="maintainer">
+  <span class="avatar" aria-hidden="true">{{ maintainerInitials() }}</span>
+    <p class="maint-text">
+      Maintained by <strong>{{ maintainerName() }}</strong>
+    </p>
+    @if (maintainerEmail(); as email) {
+      <a
+        mat-icon-button
+        class="mail"
+        [href]="'mailto:' + email"
+        aria-label="Email maintainer"
+        (click)="$event.stopPropagation()"
       >
-        <mat-icon>download</mat-icon>Download Template
-      </button>
+        <mat-icon>mail_outline</mat-icon>
+      </a>
     }
-  </article>
-} @else {
-  <article
-    class="tile"
-    [class.unavailable]="!tool().launchable"
-    [style.--accent]="tool().accent"
-    tabindex="0"
-    role="button"
-    [attr.aria-label]="'Open ' + tool().name"
-    (click)="launch()"
-    (keydown.enter)="launch()"
-    (mousemove)="onMove($event)"
-  >
-    <button
-      mat-icon-button
-      class="fav"
-      [class.on]="tool().isFavorite"
-      [attr.aria-pressed]="tool().isFavorite"
-      aria-label="Toggle favorite"
-      (click)="toggleFavorite($event)"
-    >
-      <mat-icon>{{ tool().isFavorite ? 'star' : 'star_border' }}</mat-icon>
+  </div>
+
+  @if (tool().template; as tpl) {
+    <button type="button" class="template-link" [matTooltip]="'Download ' + tpl.fileName" (click)="downloadTemplate($event)">
+      <mat-icon>download</mat-icon>
+      Download template
     </button>
-    <div class="icon"><mat-icon>{{ tool().icon }}</mat-icon></div>
-    <span class="name">{{ tool().name }}</span>
-    <span class="state" [class]="tool().status" [matTooltip]="tool().status === 'active' ? 'Active' : tool().status === 'beta' ? 'Beta' : tool().status === 'maintenance' ? 'Maintenance' : 'Coming soon'"></span>
-  </article>
-}
+  }
+
+  @if (tool().launchable) {
+    <a
+      class="open-row"
+      [href]="href()"
+      target="_blank"
+      rel="noopener"
+      [attr.aria-label]="'Open ' + tool().name + ' in a new tab'"
+      (click)="onLaunchLink($event)"
+    >
+      <span class="open-label">Open app</span>
+      <span class="open-action" aria-hidden="true">
+        <mat-icon>arrow_forward</mat-icon>
+      </span>
+    </a>
+  } @else {
+    <button type="button" class="open-row is-disabled" disabled [attr.aria-label]="tool().name + ' is not available'">
+      <span class="open-label">
+        {{ tool().status === 'maintenance' ? 'Under maintenance' : 'Coming soon' }}
+      </span>
+      <span class="open-action" aria-hidden="true">
+        <mat-icon>lock</mat-icon>
+      </span>
+    </button>
+  }
+</article>

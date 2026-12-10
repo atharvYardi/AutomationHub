@@ -12,7 +12,7 @@ import { EmptyStateComponent } from '../../shared/empty-state/empty-state.compon
   template: `
     <section class="ah-page">
       <app-empty-state icon="explore_off" title="Page not found" message="The page you are looking for does not exist or was moved.">
-        <a mat-flat-button routerLink="/dashboard">Back to dashboard</a>
+        <a mat-flat-button routerLink="/tools">Back to My Tools</a>
       </app-empty-state>
     </section>
   `,

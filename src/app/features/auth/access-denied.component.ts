@@ -18,7 +18,7 @@ import { EmptyStateComponent } from '../../shared/empty-state/empty-state.compon
         title="You don't have access to this"
         [message]="'Your role (' + (auth.role() ?? 'none') + ') does not allow opening ' + (from() || 'this page') + '. Ask an administrator if you need access.'"
       >
-        <a mat-flat-button routerLink="/dashboard">Back to dashboard</a>
+        <a mat-flat-button routerLink="/tools">Back to My Tools</a>
       </app-empty-state>
     </section>
   `,

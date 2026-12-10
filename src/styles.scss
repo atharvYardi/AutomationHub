@@ -24,7 +24,22 @@ $typography: (
   --ah-muted: #94a3b8;
   --ah-border: rgba(148, 163, 184, 0.16);
   --ah-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.28);
-  --ah-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 60%, #8b5cf6 100%);
+  --ah-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --ah-header-bg: linear-gradient(
+    90deg,
+    #005eb8 0%,
+    #0078d4 42%,
+    #00a4ef 100%
+  );
+  /* Breadcrumb follows dark shell (blue header stays gradient above) */
+  --ah-chrome-breadcrumb-bg: #0f172a;
+  --ah-chrome-breadcrumb-border: rgba(148, 163, 184, 0.16);
+  --ah-chrome-breadcrumb-muted: #94a3b8;
+  --ah-chrome-breadcrumb-text: #ffffff;
+  --ah-chrome-breadcrumb-home: #7eb8ff;
+  --ah-topbar-height: 68px;
+  --ah-breadcrumb-height: 32px;
+  --ah-chrome-top: var(--ah-topbar-height);
 
   /* Angular Material system tokens, aligned with the palette above */
   --mat-sys-background: #0b1220;
@@ -45,16 +60,30 @@ $typography: (
 }
 
 @mixin ah-tokens-light {
-  --ah-bg: #f1f5f9;
+  --ah-bg: #eef1f5;
   --ah-surface: #ffffff;
-  --ah-surface-2: #eef2f7;
+  --ah-surface-2: #f8f9fb;
   --ah-sidebar: #ffffff;
-  --ah-accent: #2563eb;
-  --ah-text: #0f172a;
-  --ah-muted: #64748b;
-  --ah-border: rgba(15, 23, 42, 0.11);
-  --ah-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 22px rgba(15, 23, 42, 0.07);
-  --ah-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 60%, #7c3aed 100%);
+  --ah-accent: #0077c8;
+  --ah-text: #212529;
+  --ah-muted: #6c757d;
+  --ah-border: rgba(0, 0, 0, 0.09);
+  --ah-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ah-gradient: #0077c8;
+  --ah-header-bg: linear-gradient(
+    90deg,
+    #005eb8 0%,
+    #0078d4 42%,
+    #00a4ef 100%
+  );
+  --ah-chrome-breadcrumb-bg: #ffffff;
+  --ah-chrome-breadcrumb-border: #ebeef2;
+  --ah-chrome-breadcrumb-muted: #5c6770;
+  --ah-chrome-breadcrumb-text: #1e293b;
+  --ah-chrome-breadcrumb-home: #c45c26;
+  --ah-topbar-height: 68px;
+  --ah-breadcrumb-height: 32px;
+  --ah-chrome-top: var(--ah-topbar-height);
 
   --mat-sys-background: #f1f5f9;
   --mat-sys-surface: #ffffff;
@@ -74,18 +103,18 @@ $typography: (
 }
 
 html {
-  color-scheme: dark;
-  @include mat.theme((color: (primary: mat.$azure-palette, theme-type: dark), typography: $typography, density: 0));
-  & {
-    @include ah-tokens-dark;
-  }
-}
-
-html[data-theme='light'] {
   color-scheme: light;
   @include mat.theme((color: (primary: mat.$azure-palette, theme-type: light), typography: $typography, density: 0));
   & {
     @include ah-tokens-light;
+  }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  @include mat.theme((color: (primary: mat.$azure-palette, theme-type: dark), typography: $typography, density: 0));
+  & {
+    @include ah-tokens-dark;
   }
 }
 
@@ -158,7 +187,17 @@ mat-icon,
 
 .ah-panel {
   padding: 20px;
-  border-radius: 16px;
+  border-radius: 8px;
+  background: var(--ah-surface);
+  border: 1px solid var(--ah-border);
+  box-shadow: var(--ah-shadow);
+}
+
+/* Launchpad-style dashboard blocks (Yardi service launchpad / framework sample) */
+.launchpad-panel {
+  padding: 20px 22px 24px;
+  margin-bottom: 20px;
+  border-radius: 8px;
   background: var(--ah-surface);
   border: 1px solid var(--ah-border);
   box-shadow: var(--ah-shadow);
@@ -188,11 +227,26 @@ mat-icon,
   animation: ah-shimmer 1.4s linear infinite;
 }
 
+/* Menus from the fixed header must paint above the header bar (z-index 1050). */
+.cdk-overlay-container {
+  z-index: 1200;
+}
+
 /* ---------- Angular Material refinements ---------- */
 .mat-mdc-menu-panel {
   border-radius: 14px !important;
   border: 1px solid var(--ah-border);
   &.ah-notif-menu { max-width: none !important; }
+  &.ah-header-menu-panel {
+    margin-top: 6px;
+    /* Menus from the blue bar stay light (not dark-theme surfaces) */
+    --mat-menu-container-color: #ffffff;
+    --mat-menu-item-label-text-color: #0f172a;
+    --mat-menu-item-icon-color: #64748b;
+    --mat-menu-item-hover-state-layer-color: #0078d4;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    color-scheme: light;
+  }
 }
 
 .mat-mdc-snack-bar-container { --mdc-snackbar-container-shape: 12px; }

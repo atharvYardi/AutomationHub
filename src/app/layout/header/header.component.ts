@@ -15,10 +15,11 @@ import { ClockService } from '../../core/services/clock.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { SettingsService } from '../../core/services/settings.service';
 import { UserService } from '../../core/services/user.service';
+import { YardiLogoComponent } from '../../shared/yardi-logo/yardi-logo.component';
 import { ToolService } from '../../tools/tool.service';
 
 /** Pages where the header search filters what is on screen. Anywhere else it jumps to /tools. */
-const SEARCHABLE_PATHS = ['/dashboard', '/tools', '/favorites', '/recent'];
+const SEARCHABLE_PATHS = ['/tools', '/favorites', '/recent'];
 
 const NOTIFICATION_ICONS: Record<NotificationType, string> = {
   info: 'info',
@@ -31,14 +32,15 @@ const NOTIFICATION_ICONS: Record<NotificationType, string> = {
   selector: 'app-header',
   standalone: true,
   imports: [
-    DatePipe,
     RouterLink,
+    YardiLogoComponent,
     MatBadgeModule,
     MatButtonModule,
     MatDividerModule,
     MatIconModule,
     MatMenuModule,
     MatTooltipModule,
+    DatePipe,
     TimeAgoPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,10 +50,11 @@ const NOTIFICATION_ICONS: Record<NotificationType, string> = {
 })
 export class HeaderComponent {
   protected readonly tools = inject(ToolService);
+  protected readonly clock = inject(ClockService);
   protected readonly settings = inject(SettingsService);
   protected readonly notifications = inject(NotificationService);
-  protected readonly clock = inject(ClockService).now;
   protected readonly user = inject(UserService).profile;
+
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
 

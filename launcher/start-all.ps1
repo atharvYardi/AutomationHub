@@ -38,6 +38,12 @@ if (-not $node) { throw 'Node.js was not found on PATH. Install Node.js LTS and 
 
 $script:started = @()
 
+function Resolve-ToolRoot([string]$Path) {
+  if ([string]::IsNullOrWhiteSpace($Path)) { return $Path }
+  if ([IO.Path]::IsPathRooted($Path)) { return $Path }
+  return (Join-Path $hubDir $Path)
+}
+
 function Test-PortListening([int]$Port) {
   $null -ne (Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue)
 }
@@ -81,7 +87,7 @@ if (-not $HubOnly) {
     # Folder of the tool: an explicit "root", or toolsRoot\folder. "frontendDir" is where its Angular app lives
     # (default "frontend"; use "." for a tool that is only an Angular app). "backendPort" is optional: tools
     # without a Python API (like the ETL Generation Tool, which runs fully in the browser) just omit it.
-    $root       = if ($t.root) { $t.root } else { Join-Path $cfg.toolsRoot $t.folder }
+    $root       = if ($t.root) { Resolve-ToolRoot $t.root } else { Join-Path (Resolve-ToolRoot $cfg.toolsRoot) $t.folder }
     $frontDir   = if ($t.frontendDir) { $t.frontendDir } else { 'frontend' }
     $front      = Join-Path $root $frontDir
     $hasBackend = [bool]$t.backendPort

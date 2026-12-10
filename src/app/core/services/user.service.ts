@@ -29,11 +29,12 @@ export class UserService {
   readonly profile = computed<UserProfile>(() => {
     const s = this.auth.session();
     if (!s) return SIGNED_OUT;
+    const label = s.email?.split('@')[0] || s.role || 'U';
     return {
       name: s.displayName,
       email: s.email,
       role: s.jobTitle ?? s.role,
-      initials: initialsOf(s.displayName),
+      initials: initialsOf(label),
       department: s.department,
       jobTitle: s.jobTitle,
       appRole: s.role,

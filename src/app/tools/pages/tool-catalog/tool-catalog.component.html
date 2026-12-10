@@ -7,13 +7,13 @@
     </div>
   </header>
 
-  <app-tool-filter-bar [count]="items().length" [total]="tools.tools().length" />
+  <app-tool-filter-bar />
 
   <div class="mt-3">
     @if (tools.loading()) {
       <div class="row g-3">
         @for (s of skeletons; track s) {
-          <div class="col-12 col-md-6 col-xl-4 col-xxl-3"><div class="ah-skeleton" style="height: 236px"></div></div>
+          <div class="col-12 col-md-6 col-xl-4 col-xxl-3"><div class="ah-skeleton" style="height: 280px"></div></div>
         }
       </div>
     } @else if (items().length === 0) {

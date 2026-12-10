@@ -268,12 +268,12 @@ export class AuthService {
     );
     this._session.set({
       mode: 'demo',
-      displayName: 'Alex Morgan',
-      email: 'alex.morgan@company.com',
-      username: 'alex.morgan@company.com',
-      department: 'Cloud Support',
-      jobTitle: 'Cloud Support Engineer',
-      manager: { displayName: 'Jordan Lee', email: 'jordan.lee@company.com', jobTitle: 'Support Manager' },
+      displayName: 'Demo user',
+      email: 'user@yardi.com',
+      username: 'user@yardi.com',
+      department: null,
+      jobTitle: null,
+      manager: null,
       photoUrl: null,
       objectId: 'demo-user-0001',
       tenantId: 'demo-tenant',
@@ -481,7 +481,7 @@ export class AuthService {
 
   /** Same-origin, in-app paths only (prevents open redirects through the stored return URL). */
   private safeUrl(url: string | null): string {
-    if (!url || !url.startsWith('/') || url.startsWith('//') || /^\/(signed-out|blocked)(\/|\?|$)/.test(url)) return '/dashboard';
+    if (!url || !url.startsWith('/') || url.startsWith('//') || /^\/(signed-out|blocked)(\/|\?|$)/.test(url)) return '/tools';
     return url;
   }
 }

@@ -11,7 +11,7 @@ import { ToolLauncherService } from './tool-launcher.service';
 import { TOOLS_CONFIG } from './tools.config';
 
 const FAVORITES_KEY = 'ah.favorites';
-const DEFAULT_FAVORITES = [1, 2, 4];
+const DEFAULT_FAVORITES = [13, 14, 15];
 
 /**
  * Single source of truth for tools. Merges the static TOOLS_CONFIG registry with the user's favorites and the
@@ -28,7 +28,7 @@ export class ToolService {
 
   private readonly favoriteIds = signal<number[]>(readJson<number[]>(FAVORITES_KEY, DEFAULT_FAVORITES));
 
-  /** Free-text search shared by the header search box, dashboard and catalog. */
+  /** Free-text search shared by the header search box and catalog pages. */
   readonly search = signal('');
   readonly category = signal('All');
 

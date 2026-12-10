@@ -15,7 +15,7 @@ export interface AppSettings {
 
 const KEY = 'ah.settings';
 const DEFAULTS: AppSettings = {
-  theme: 'dark',
+  theme: 'light',
   sidebarCollapsed: false,
   view: 'cards',
   showClock: true,

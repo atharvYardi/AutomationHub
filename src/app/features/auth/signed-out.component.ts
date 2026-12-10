@@ -39,6 +39,6 @@ export class SignedOutComponent {
   protected readonly message = MESSAGES[this.auth.takeSignedOutReason()];
 
   protected signIn(): void {
-    void this.auth.login('/dashboard');
+    void this.auth.login('/tools');
   }
 }

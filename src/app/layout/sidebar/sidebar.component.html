@@ -1,45 +1,9 @@
 <aside class="sidebar" aria-label="Primary navigation">
-  <div class="brand">
-    <a class="logo" routerLink="/dashboard" aria-label="Automation Hub home">
-      <span class="mark"><mat-icon>hub</mat-icon></span>
-      <span class="brand-text">
-        <strong>Automation Hub</strong>
-        <small>Yardi · Implementation</small>
-      </span>
-    </a>
-    @if (mobile()) {
+  @if (mobile()) {
+    <div class="mobile-close">
       <button mat-icon-button aria-label="Close menu" (click)="closeRequested.emit()"><mat-icon>close</mat-icon></button>
-    }
-  </div>
-
-  <button class="profile" [matMenuTriggerFor]="profileMenu" aria-label="Account menu" [matTooltip]="collapsed() ? user().name : ''" matTooltipPosition="right">
-    <span class="avatar">
-      @if (user().photoUrl) {
-        <img [src]="user().photoUrl" alt="" />
-      } @else {
-        {{ user().initials }}
-      }
-    </span>
-    <span class="who">
-      <strong>{{ user().name }}</strong>
-      <small>{{ user().role }}</small>
-    </span>
-    <mat-icon class="chev">unfold_more</mat-icon>
-  </button>
-
-  <mat-menu #profileMenu="matMenu" xPosition="after">
-    <div class="menu-head" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" tabindex="-1">
-      <strong>{{ user().name }}</strong>
-      <small>{{ user().email }}</small>
-      @if (user().department) {
-        <small>{{ user().department }}</small>
-      }
     </div>
-    <mat-divider />
-    <a mat-menu-item routerLink="/settings"><mat-icon>settings</mat-icon>Settings</a>
-    <a mat-menu-item routerLink="/activity"><mat-icon>receipt_long</mat-icon>My activity</a>
-    <button mat-menu-item (click)="signOut()"><mat-icon>logout</mat-icon>Sign out</button>
-  </mat-menu>
+  }
 
   <nav class="nav" aria-label="Main">
     @for (item of nav; track item.link) {

@@ -1,4 +1,6 @@
 <div class="shell" [class.collapsed]="collapsed()" [class.mobile]="isMobile()">
+  <app-header [showMenu]="isMobile()" (menuClick)="onMenu()" />
+
   <app-sidebar [collapsed]="collapsed()" [mobile]="isMobile()" [open]="mobileOpen()" (closeRequested)="mobileOpen.set(false)" />
 
   @if (isMobile() && mobileOpen()) {
@@ -6,7 +8,6 @@
   }
 
   <div class="main">
-    <app-header [showMenu]="isMobile()" (menuClick)="onMenu()" />
     <main class="content" id="main-content">
       <router-outlet />
     </main>
