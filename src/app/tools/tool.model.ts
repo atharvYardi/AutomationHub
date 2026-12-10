@@ -27,6 +27,8 @@ export interface ToolConfig {
   accent: string;
   /** Estimated minutes a successful run saves compared to doing it by hand. */
   manualMinutes: number;
+  /** Short label on the catalog card pill (e.g. HOME, RD). */
+  badge?: string;
   tags?: string[];
   /** Shown on the application card ("Maintained by …"). */
   maintainer?: { name: string; email?: string };

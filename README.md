@@ -36,11 +36,11 @@ Tool paths and ports live in **`launcher/tools.launcher.json`** (paths are relat
 | Service | Dev URL |
 | --- | --- |
 | Automation Hub | http://localhost:4500/ |
-| HOME Rent Limit | http://localhost:4501/ |
-| RD Income Limit | http://localhost:4502/ |
+| HOME Rent Limit Package Generator | http://localhost:4501/ |
+| RD Income Limit Package Generator | http://localhost:4502/ |
 | ETL Generation | http://localhost:4503/ |
-| ETL Validation | http://localhost:4504/ |
-| Market Rent | http://localhost:4505/ |
+| Affordable Implementation Validation | http://localhost:4504/ |
+| Market Rent Package Generator | http://localhost:4505/ |
 | Waitlist ETL | http://localhost:4506/ |
 
 Before first `start:all`, run each tool’s setup once (`npm install` in its frontend; `scripts\setup.bat` for Python APIs where applicable). Logs: `launcher/logs/`.

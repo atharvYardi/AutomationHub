@@ -4,42 +4,42 @@
   "tools": [
     {
       "id": "home-rent",
-      "name": "HOME Rent Limit Tool",
+      "name": "HOME Rent Limit Package Generator",
       "root": "../../Rd & Home/angular-home-rent-tool",
       "frontendPort": 4501,
       "backendPort": 8101
     },
     {
       "id": "rd-income",
-      "name": "RD Income Limit Tool",
+      "name": "RD Income Limit Package Generator",
       "root": "../../Rd & Home/angular-rd-income-tool",
       "frontendPort": 4502,
       "backendPort": 8102
     },
     {
       "id": "etl-generation",
-      "name": "ETL Generation Tool",
+      "name": "ETL Generation",
       "root": "../../Angular Validation tool/ETL Tool/etl-generation-tool",
       "frontendDir": ".",
       "frontendPort": 4503
     },
     {
       "id": "etl-validation",
-      "name": "ETL Validation Tool",
+      "name": "Affordable Implementation Validation",
       "root": "../../Angular Validation tool/aff-implementation-validation",
       "frontendDir": ".",
       "frontendPort": 4504
     },
     {
       "id": "market-rent",
-      "name": "Market Rent Tool",
+      "name": "Market Rent Package Generator",
       "root": "../../Market Rent Tool/market-rent-tool",
       "frontendDir": ".",
       "frontendPort": 4505
     },
     {
       "id": "waitlist-etl",
-      "name": "Waitlist ETL Tool",
+      "name": "Waitlist ETL",
       "root": "../../WaitlistAngular/WaitlistAngular",
       "frontendDir": ".",
       "frontendPort": 4506
